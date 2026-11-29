@@ -16,9 +16,12 @@
     ../../modules/swap.nix
     ../../modules/vault.nix
     ../../modules/packages.nix
+    ../../modules/immich-nfs.nix
+    ../../modules/variables.nix
   ];
 
   networking.hostName = "framework-pc";
+  homelab.truenas.address = "10.13.13.3";
 
   # Do NOT change after install. See `man configuration.nix`.
   system.stateVersion = "26.05";
