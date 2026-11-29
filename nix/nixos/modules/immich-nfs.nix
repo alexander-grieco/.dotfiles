@@ -3,7 +3,7 @@
   boot.supportedFilesystems = [ "nfs" ];
 
   fileSystems."/mnt/immich" = {
-    device = "${config.homelab.truenas.address}:/mnt/<pool>/immich";
+    device = "${config.homelab.truenas.address}:/mnt/homelab/immich";
     fsType = "nfs";
     options = [
       "nfsvers=4.2"
