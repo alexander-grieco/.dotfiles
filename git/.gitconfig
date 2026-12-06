@@ -1,6 +1,12 @@
 [user]
 	name = Alex Grieco
-	signingkey = ~/.ssh/github_ed25519.pub
+  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOTU6fzgCi+zPGWgPZSXhFoBy4z6iGY0/r+VOdE8p/ew
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+[commit]
+  gpgsign = true
 [include]
 	path = ~/.gitconfig_dynamic
 [url "git@github.com:"]
@@ -70,10 +76,6 @@
 [core]
 	pager = less --RAW-CONTROL-CHARS
 	excludesfile = ~/.gitignore-global
-[commit]
-	gpgsign = true
-[gpg]
-	format = ssh
 [maintenance]
 	repo = /Users/alexgrieco/.utils/zsh-snap
 	repo = /Users/alexgrieco/.utils/catppuccin/iterm
