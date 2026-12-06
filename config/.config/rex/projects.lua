@@ -15,16 +15,21 @@ local roots = {
 }
 
 local function list_dirs()
-  local cmds = {}
+  -- zoxide first, ranked by frecency, like herdr-navigator and sesh. This is
+  -- also what surfaces hidden directories such as ~/.dotfiles.
+  local cmds = { "PATH=/opt/homebrew/bin:$PATH zoxide query -l" }
   for _, r in ipairs(roots) do
     -- Skip hidden directories and anything under them.
     table.insert(cmds, string.format(
       "find %s -mindepth 1 -maxdepth %d -name '.*' -prune -o -type d -print", r[1], r[2]))
   end
   local r = rex.exec{ "sh", "-c", "{ " .. table.concat(cmds, "; ") .. "; } 2>/dev/null" }
-  local items = {}
+  local items, seen = {}, {}
   for dir in r.stdout:gmatch("[^\n]+") do
-    table.insert(items, { id = dir, title = dir:gsub("^" .. home, "~") })
+    if not seen[dir] then
+      seen[dir] = true
+      table.insert(items, { id = dir, title = (dir:gsub("^" .. home, "~")) })
+    end
   end
   return items
 end
