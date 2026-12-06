@@ -1,0 +1,62 @@
+-- Project picker, like herdr-navigator's roots: pick a directory and switch to
+-- its session, or create one there with a "term" tab and an "nvim" tab
+-- (nvim | claude, 70/30).
+local shell = "com.superlogical.terminal.shell"
+local home = os.getenv("HOME")
+
+-- Root and how many levels deep to list, from herdr-navigator's config.
+local roots = {
+  { "~/fp-github", 3 },
+  { "~/fp-gitlab", 3 },
+  { "~", 1 },
+  { "~/Nextcloud", 3 },
+  { "~/Documents", 3 },
+  { "~/rust", 3 },
+}
+
+local function list_dirs()
+  local cmds = {}
+  for _, r in ipairs(roots) do
+    -- Skip hidden directories and anything under them.
+    table.insert(cmds, string.format(
+      "find %s -mindepth 1 -maxdepth %d -name '.*' -prune -o -type d -print", r[1], r[2]))
+  end
+  local r = rex.exec{ "sh", "-c", "{ " .. table.concat(cmds, "; ") .. "; } 2>/dev/null" }
+  local items = {}
+  for dir in r.stdout:gmatch("[^\n]+") do
+    table.insert(items, { id = dir, title = dir:gsub("^" .. home, "~") })
+  end
+  return items
+end
+
+local function term(dir, cmd)
+  return rex.layout.block{ flavor = shell, options = { cwd = dir, command = cmd } }
+end
+
+rex.action{
+  name = "project_open",
+  title = "Open Project…",
+  run = function()
+    local dir = rex.ui.pick{ title = "Open project", items = list_dirs() }
+    if dir == nil then return end
+    local label = dir:match("[^/]+$")
+
+    for _, s in ipairs(rex.call("session.list").sessions or {}) do
+      if s.label == label then
+        return rex.client.queue("session.select", { session_id = s.session_id })
+      end
+    end
+
+    local s, err = rex.call("session.create", {
+      label = label,
+      initial_windows = {
+        { window_label = "term", layout = term(dir) },
+        { window_label = "nvim", layout = rex.layout.horizontal(0.7,
+            term(dir, { "nvim", "." }),
+            term(dir, { "claude", "--dangerously-skip-permissions" })) },
+      },
+    })
+    if s == nil then error(err, 0) end
+    rex.client.queue("session.select", { session_id = s.session_id })
+  end,
+}

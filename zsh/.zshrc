@@ -61,3 +61,13 @@ if [ -f '/Users/alex/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/
 setopt HIST_IGNORE_SPACE
 
 . "$HOME/.local/share/../bin/env"
+
+# Rex CLI: inside Rex use the server's own copy, elsewhere fall back to the app bundle.
+# Kept last so nothing above reorders it.
+REX_APP_BIN="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+if [ -n "$REX_BIN_DIR" ]; then
+  export PATH="$REX_BIN_DIR:$PATH"
+elif [ -x "$REX_APP_BIN/rex" ]; then
+  export PATH="$PATH:$REX_APP_BIN"
+fi
+unset REX_APP_BIN
