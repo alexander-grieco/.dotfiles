@@ -38,30 +38,41 @@ local function term(dir, cmd)
   return rex.layout.block{ flavor = shell, options = { cwd = dir, command = cmd } }
 end
 
+-- The default tab: nvim on the left, a shell above claude on the right (60/40).
+local function tab_layout(dir)
+  return rex.layout.horizontal(0.6,
+    term(dir, { "nvim", "." }),
+    rex.layout.vertical(0.5,
+      term(dir),
+      term(dir, { "claude", "--dangerously-skip-permissions" })))
+end
+
+-- Switch to the session labelled label, or create it in dir with one default tab.
+local function open_session(label, dir)
+  for _, s in ipairs(rex.call("session.list").sessions or {}) do
+    if s.label == label then
+      return rex.client.queue("session.select", { session_id = s.session_id })
+    end
+  end
+
+  local s, err = rex.call("session.create", {
+    label = label,
+    initial_windows = {
+      { window_label = "nvim", layout = tab_layout(dir) },
+    },
+  })
+  if s == nil then error(err, 0) end
+  rex.client.queue("session.select", { session_id = s.session_id })
+end
+
 rex.action{
   name = "project_open",
   title = "Open Project…",
   run = function()
     local dir = rex.ui.pick{ title = "Open project", items = list_dirs() }
     if dir == nil then return end
-    local label = dir:match("[^/]+$")
-
-    for _, s in ipairs(rex.call("session.list").sessions or {}) do
-      if s.label == label then
-        return rex.client.queue("session.select", { session_id = s.session_id })
-      end
-    end
-
-    local s, err = rex.call("session.create", {
-      label = label,
-      initial_windows = {
-        { window_label = "term", layout = term(dir) },
-        { window_label = "nvim", layout = rex.layout.horizontal(0.7,
-            term(dir, { "nvim", "." }),
-            term(dir, { "claude", "--dangerously-skip-permissions" })) },
-      },
-    })
-    if s == nil then error(err, 0) end
-    rex.client.queue("session.select", { session_id = s.session_id })
+    open_session(dir:match("[^/]+$"), dir)
   end,
 }
+
+return { open_session = open_session, tab_layout = tab_layout }

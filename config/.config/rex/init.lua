@@ -34,10 +34,14 @@ rex.bind("shift+left", "client.tab.previous")
 rex.bind("shift+right", "client.tab.next")
 
 rex.bind("ctrl+f>x", "pane.close")
+rex.bind("ctrl+f>z", "pane.zoom") -- toggle
 
 -- Herdr
 require("projects")
+require("worktrees")
 rex.bind("ctrl+f>f", "project_open")    -- herdr-navigator: jump to a project
+rex.bind("ctrl+f>shift+g", "worktree_new") -- herdr new_worktree
+rex.bind("ctrl+f>shift+w", "worktree_remove") -- herdr remove_worktree
 rex.bind("ctrl+f>up", "session.switch") -- existing sessions only
 rex.bind("ctrl+f>d", "session.close")
 rex.bind("shift+up", "session.previous")
