@@ -1,12 +1,12 @@
 [user]
 	name = Alex Grieco
   signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOTU6fzgCi+zPGWgPZSXhFoBy4z6iGY0/r+VOdE8p/ew
-[gpg]
-  format = ssh
-[gpg "ssh"]
-  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
-[commit]
-  gpgsign = true
+; [gpg]
+;   format = ssh
+; [gpg "ssh"]
+;   program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+; [commit]
+;   gpgsign = true
 [include]
 	path = ~/.gitconfig_dynamic
 [url "git@github.com:"]

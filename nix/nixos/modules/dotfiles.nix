@@ -24,7 +24,7 @@ let
     ".config/ghostty" = "config/.config/ghostty";
 
     # git
-    ".gitconfig" = "git/.gitconfig";
+    ".gitconfig" = "git/.gitconfig-nixos";
     ".gitignore-global" = "git/.gitignore-global";
 
     # starship (your .zshrc sets STARSHIP_CONFIG=~/starship.toml)
