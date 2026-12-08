@@ -4,6 +4,7 @@
 {
   imports = [
     ./hardware-configuration.nix # generated on this machine; copy it in
+    ./swap.nix
     ../../modules/base.nix
     ../../modules/users.nix
     ../../modules/ssh.nix
@@ -13,7 +14,6 @@
     ../../modules/neovim.nix
     ../../modules/shell.nix
     ../../modules/dotfiles.nix
-    ../../modules/swap.nix
     ../../modules/vault.nix
     ../../modules/packages.nix
     ../../modules/immich-nfs.nix

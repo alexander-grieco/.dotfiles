@@ -12,7 +12,7 @@
     ];
     # Public key kept in the repo (flakes can't read ~/.ssh). Public keys only.
     openssh.authorizedKeys.keyFiles = [
-      ../keys/github_ed25519.pub
+      ../keys/devkey.pub
     ];
   };
 }
