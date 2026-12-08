@@ -25,5 +25,8 @@
 
     # Docker
     lazydocker # terminal UI for containers, logs and stats
+
+    # Claude
+    claude-code
   ];
 }
