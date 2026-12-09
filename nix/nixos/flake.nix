@@ -19,6 +19,7 @@
         modules = [
           ./hosts/framework-pc/configuration.nix
           nixos-hardware.nixosModules.framework-desktop-amd-ai-max-300-series
+          rex.nixosModules.default
         ];
       };
       nixosConfigurations.mac-mini = nixpkgs.lib.nixosSystem {
