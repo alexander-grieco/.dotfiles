@@ -28,5 +28,11 @@
 
     # Claude
     claude-code
+
+    # Nix tooling (used by nvim: nil_ls LSP, nixfmt format-on-save, statix lint)
+    nil
+    nixfmt-rfc-style
+    statix
+    deadnix
   ];
 }
