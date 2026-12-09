@@ -16,7 +16,6 @@
     ../../modules/dotfiles.nix
     ../../modules/vault.nix
     ../../modules/packages.nix
-    ../../modules/immich-nfs.nix
     ../../modules/variables.nix
     ../../modules/rex.nix
   ];
