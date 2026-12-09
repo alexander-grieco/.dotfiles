@@ -13,7 +13,7 @@
     ../../modules/neovim.nix
     ../../modules/shell.nix
     ../../modules/dotfiles.nix
-    # ../../modules/vault.nix
+    ../../modules/vault.nix
     ../../modules/packages.nix
     ../../modules/immich-nfs.nix
     ../../modules/variables.nix
