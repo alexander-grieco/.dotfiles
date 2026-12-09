@@ -7,7 +7,6 @@ export KUBECONFIG=$HOME/.kube/config:$HOME/.kube/k3s-config
 #### GIT ####
 if [ -f ~/.ssh/github_ed25519 ]
 then
-  export GIT_SSH_COMMAND=''
 else
   export GIT_SSH_COMMAND='ssh'
 fi
