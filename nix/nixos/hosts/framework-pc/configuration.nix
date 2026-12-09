@@ -18,6 +18,7 @@
     ../../modules/packages.nix
     ../../modules/immich-nfs.nix
     ../../modules/variables.nix
+    ../../modules/rex.nix
   ];
 
   networking.hostName = "framework-pc";
