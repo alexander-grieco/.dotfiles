@@ -38,6 +38,7 @@
 **/.claude/downloads/
 **/.claude/session-env/
 **/.claude/plans/
+**/.claude/.session-stats.json
 
 /.claude
 

@@ -1,10 +1,28 @@
 {
   "restrictions": {
+    "allow_product_feedback": {
+      "allowed": false
+    },
+    "allow_workflows": {
+      "allowed": false
+    },
+    "allow_quick_web_setup": {
+      "allowed": false
+    },
+    "allow_connector_file_downloads": {
+      "allowed": false
+    },
+    "allow_connector_file_uploads": {
+      "allowed": false
+    },
     "allow_computer_use": {
-      "allowed": true
+      "allowed": false
     },
     "enforce_web_search_mcp_isolation": {
       "allowed": false
+    },
+    "require_trusted_devices": {
+      "allowed": true
     }
   },
   "compliance_taints": [],
