@@ -7,6 +7,7 @@
     go
     cargo
     rustc
+    terraform
 
     # Inspecting data and APIs
     jq
