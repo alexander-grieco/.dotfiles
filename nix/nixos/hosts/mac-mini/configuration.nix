@@ -4,20 +4,21 @@
 {
   imports = [
     ./hardware-configuration.nix # generated on this machine; copy it in
+    ../../modules/backup.nix
     ../../modules/base.nix
-    ../../modules/users.nix
+    ../../modules/desktop.nix
+    ../../modules/docker.nix
+    ../../modules/dotfiles.nix
+    ../../modules/immich-nfs.nix
+    ../../modules/neovim.nix
+    ../../modules/packages.nix
+    ../../modules/rex.nix
+    ../../modules/shell.nix
     ../../modules/ssh.nix
     ../../modules/tailscale.nix
-    ../../modules/docker.nix
-    ../../modules/desktop.nix
-    ../../modules/neovim.nix
-    ../../modules/shell.nix
-    ../../modules/dotfiles.nix
-    ../../modules/vault.nix
-    ../../modules/packages.nix
-    ../../modules/immich-nfs.nix
+    ../../modules/users.nix
     ../../modules/variables.nix
-    ../../modules/rex.nix
+    ../../modules/vault.nix
   ];
 
   networking.hostName = "mac-mini";
