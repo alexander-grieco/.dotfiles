@@ -29,3 +29,12 @@ vim.filetype.add({
     tf = "terraform",
   },
 })
+
+-- Yank to host machine if ssh'ing into remote machine
+vim.api.nvim_create_autocmd("TextYankPost", {
+  callback = function()
+    if vim.v.event.operator == "y" then
+      require("vim.ui.clipboard.osc52").copy("+")(vim.v.event.regcontents)
+    end
+  end,
+})
