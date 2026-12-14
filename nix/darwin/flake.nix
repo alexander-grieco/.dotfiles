@@ -21,7 +21,6 @@
         [
             pkgs.tmux
             pkgs.obsidian
-            pkgs.proton-pass
             herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
 
@@ -93,7 +92,6 @@
             "font-maple-mono"
             "freelens"
             "gcloud-cli"
-            "ghostty"
             "hyperkey"
             "linearmouse"
             "nextcloud"
@@ -130,8 +128,6 @@
               "/System/Applications/System Settings.app"
               "/Applications/Notion Calendar.app"
               "/Applications/Zen.app/"
-              "/Applications/Ghostty.app"
-              "/Applications/Nix Apps/Proton Pass.app"
               "/Applications/Due.app"
             ];
             wvous-br-corner = 5; # Default bottom-right hot-corner -> start screen-saver
