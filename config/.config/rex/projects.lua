@@ -1,6 +1,5 @@
 -- Project picker, like herdr-navigator's roots: pick a directory and switch to
--- its session, or create one there with a "term" tab and an "nvim" tab
--- (nvim | claude, 70/30).
+-- its session, or create one there with an "nvim" tab (see tab_layout).
 local shell = "com.superlogical.terminal.shell"
 local home = os.getenv("HOME")
 
@@ -38,13 +37,13 @@ local function term(dir, cmd)
   return rex.layout.block{ flavor = shell, options = { cwd = dir, command = cmd } }
 end
 
--- The default tab: nvim on the left, a shell above claude on the right (60/40).
+-- The default tab: nvim above a shell on the left, claude full height on the right (57/43).
 local function tab_layout(dir)
-  return rex.layout.horizontal(0.6,
-    term(dir, { "nvim", "." }),
+  return rex.layout.horizontal(0.57,
     rex.layout.vertical(0.5,
-      term(dir),
-      term(dir, { "claude", "--dangerously-skip-permissions" })))
+      term(dir, { "nvim", "." }),
+      term(dir)),
+    term(dir, { "claude", "--dangerously-skip-permissions" }))
 end
 
 -- Switch to the session labelled label, or create it in dir with one default tab.
