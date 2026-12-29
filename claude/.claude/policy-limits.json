@@ -18,6 +18,9 @@
     "allow_computer_use": {
       "allowed": false
     },
+    "allow_mcp_events": {
+      "allowed": false
+    },
     "enforce_web_search_mcp_isolation": {
       "allowed": false
     },

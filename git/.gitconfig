@@ -86,3 +86,6 @@
 	repo = /Users/alexgrieco/.utils/trapd00r/LS_COLORS
 	repo = /Users/alexgrieco/.utils/zsh-users/zsh-autosuggestions
 	repo = /Users/alexgrieco/.utils/zsh-users/zsh-syntax-highlighting
+[hook "gitleaks"]
+	command = [ ! -x /usr/local/bin/iru ] || /usr/local/bin/gitleaks git --pre-commit --staged --redact --verbose --no-banner
+	event = pre-commit

@@ -12,8 +12,9 @@ else
 fi
 
 # FZF configuration
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+command -v fzf >/dev/null && source <(fzf --zsh)
 export FZF_DEFAULT_OPTS='--height=40% --preview="cat {}" --preview-window=right:60%:wrap'
+export FZF_CTRL_R_OPTS='--no-preview'
 
 # pnpm
 export PNPM_HOME="$HOME/.local/share/pnpm"
